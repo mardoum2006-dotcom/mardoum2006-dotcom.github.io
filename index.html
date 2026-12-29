@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mariam Doumbia</title>
 <meta name="description" content="CV interactif en 3D : marketing digital, community management, création de contenu et montage vidéo.">
@@ -35,6 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* textes vivants */
 .hd{transform:perspective(900px) rotateY(calc(var(--px)*9deg)) skewY(calc(var(--v)*1deg));transform-origin:0 50%}
 .w{display:inline-block;white-space:nowrap}
+.w i::before{content:attr(data-c)}
 .w i{display:inline-block;font-style:normal;transform-origin:50% 60%}
 .on .w i{animation:let .85s cubic-bezier(.16,1,.3,1) calc(.08s + var(--i)*38ms) backwards,turn 5.5s ease-in-out calc(2.6s + var(--i)*70ms) infinite}
 @keyframes let{from{transform:perspective(700px) translate3d(0,.7em,260px) rotateX(-100deg) rotateY(50deg);opacity:0}}
@@ -189,7 +191,7 @@ $('#parcours .trk').innerHTML=P.map(x=>pan(x[0],x[1],x[5],`<h3 class="hd" data-s
 $('#comp .trk').innerHTML=C.map(x=>pan(x[0],x[1],x[2],`<h3 class="hd" data-split>${x[2]}</h3><ul class="sk">${x[3].map((b,i)=>`<li class="a" style="--n:${i}">${b}</li>`).join('')}</ul>`)).join('');
 
 // titres découpés en lettres
-$$('[data-split]').forEach(h=>{const s=h.textContent;let i=0;h.innerHTML=`<span class="sr">${s}</span><span aria-hidden="true">${s.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<i style="--i:${i++}">${c}</i>`).join('')}</span>`).join(' ')}</span>`});
+$$('[data-split]').forEach(h=>{const s=h.textContent;let i=0;h.innerHTML=`<span class="sr">${s}</span><span aria-hidden="true">${s.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<i data-c="${c}" style="--i:${i++}"></i>`).join('')}</span>`).join(' ')}</span>`});
 // chiffres qui défilent
 const fmt=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u00a0');
 $$('[data-n]').forEach(e=>e.textContent=fmt(+e.dataset.n));
